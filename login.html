@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MITTERIS PRO</title>
+  <style>
+    @import url('https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,800,900&display=swap');
+    :root {
+      --bg: #040706;
+      --panel: rgba(10, 18, 14, 0.88);
+      --line: rgba(255,255,255,0.09);
+      --text: #eef8f2;
+      --muted: #8aa197;
+      --green: #39ff14;
+      --danger: #ff6f6f;
+      --shadow: 0 24px 80px rgba(0,0,0,0.55);
+      --font: 'Satoshi', sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: var(--font);
+      color: var(--text);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(57,255,20,0.12), transparent 18%),
+        radial-gradient(circle at 80% 10%, rgba(57,255,20,0.08), transparent 20%),
+        radial-gradient(circle at 50% 100%, rgba(57,255,20,0.07), transparent 28%),
+        linear-gradient(180deg, #030504 0%, #07100b 100%);
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+      overflow-x: hidden;
+      position: relative;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 34px 34px;
+      opacity: 0.18;
+      pointer-events: none;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 430px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      position: relative;
+      z-index: 1;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+    }
+    .brand img {
+      width: 84px;
+      height: 84px;
+      object-fit: contain;
+      display: block;
+    }
+    .brand strong {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 0.28em;
+      color: white;
+      line-height: 1;
+    }
+    .card {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 32px;
+      background: var(--panel);
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+      padding: 30px;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 14%;
+      right: 14%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(57,255,20,0.7), transparent);
+    }
+    .head h2 {
+      font-size: 34px;
+      line-height: 0.98;
+      letter-spacing: -0.05em;
+      font-weight: 900;
+    }
+    .head p {
+      margin-top: 12px;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 14px;
+    }
+    .form {
+      display: grid;
+      gap: 14px;
+      margin-top: 22px;
+    }
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+    .field label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #6f8a7a;
+    }
+    .field input {
+      width: 100%;
+      border: 1px solid #1b2a20;
+      background: #0b140f;
+      border-radius: 12px;
+      padding: 14px 15px;
+      font-size: 14px;
+      color: #e6f4ea;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .field input:focus {
+      border-color: rgba(57,255,20,0.58);
+      box-shadow: 0 0 0 3px rgba(57,255,20,0.08);
+    }
+    .field input::placeholder {
+      color: #304236;
+    }
+    .password-wrap {
+      position: relative;
+    }
+    .password-wrap input {
+      padding-right: 48px;
+    }
+    .toggle-password {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 32px;
+      height: 32px;
+      border: 1px solid rgba(57,255,20,0.12);
+      border-radius: 10px;
+      background: rgba(7, 16, 11, 0.9);
+      display: grid;
+      place-items: center;
+      color: #6f8a7a;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+    .toggle-password img {
+      width: 18px;
+      height: 18px;
+      display: block;
+      object-fit: contain;
+      filter: brightness(0) saturate(100%) invert(87%) sepia(14%) saturate(336%) hue-rotate(90deg) brightness(96%) contrast(89%);
+      transition: transform 0.18s ease, filter 0.18s ease, opacity 0.18s ease;
+      pointer-events: none;
+    }
+    .toggle-password:hover {
+      transform: translateY(-50%) scale(1.04);
+      border-color: rgba(57,255,20,0.42);
+      background: rgba(12, 25, 17, 0.98);
+      box-shadow: 0 0 0 3px rgba(57,255,20,0.08);
+    }
+    .toggle-password:hover img {
+      transform: scale(1.05);
+      filter: brightness(0) saturate(100%) invert(96%) sepia(11%) saturate(1145%) hue-rotate(58deg) brightness(105%) contrast(98%);
+    }
+    .toggle-password:active {
+      transform: translateY(-50%) scale(0.98);
+    }
+    .toggle-password:focus-visible {
+      outline: none;
+      border-color: rgba(57,255,20,0.58);
+      box-shadow: 0 0 0 3px rgba(57,255,20,0.14);
+    }
+    .submit {
+      margin-top: 6px;
+      width: 100%;
+      padding: 15px 18px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #23f114 0%, #7dff72 100%);
+      color: #051005;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 0 28px rgba(57,255,20,0.28);
+    }
+    .status {
+      min-height: 18px;
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .status.good { color: var(--green); }
+    .status.error { color: var(--danger); }
+    .subscribe-link {
+      display: block;
+      margin-top: 18px;
+      text-align: center;
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 900;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand">
+      <img src="https://ofdhnzvghknzmepbbotv.supabase.co/storage/v1/object/public/audio/COELHO%20ICONE%20-%20DASHBOARD.png" alt="MITTERIS PRO">
+      <strong>MITTERIS PRO</strong>
+    </div>
+
+    <section class="card">
+      <div class="head">
+        <h2>Conecte-se</h2>
+        <p>Entre com o e-mail e a senha liberados para o seu acesso.</p>
+      </div>
+
+      <form id="auth-form" class="form">
+        <div class="field">
+          <label for="email">E-mail</label>
+          <input id="email" type="email" required placeholder="voce@email.com">
+        </div>
+
+        <div class="field">
+          <label for="password">Senha</label>
+          <div class="password-wrap">
+            <input id="password" type="password" required placeholder="Sua senha">
+            <button type="button" class="toggle-password" id="toggle-password" aria-label="Mostrar senha" aria-pressed="false">
+              <img
+                id="toggle-password-icon"
+                src="https://ofdhnzvghknzmepbbotv.supabase.co/storage/v1/object/public/audio/olho-aberto-icone.svg"
+                alt=""
+                aria-hidden="true"
+              >
+            </button>
+          </div>
+        </div>
+
+        <button class="submit" id="submit-btn" type="submit">Entrar</button>
+        <div id="status" class="status"></div>
+        <a class="subscribe-link" id="subscribe-link" href="#">Ainda não tenho assinatura</a>
+      </form>
+    </section>
+  </div>
+
+  <script>
+    const prefix = location.pathname.includes('/webhook-test/') ? '/webhook-test/' : '/webhook/';
+    const loginUrl = `${location.origin}${prefix}mitteris-pro/auth/login`;
+    const appUrl = `${location.origin}${prefix}mitteris-pro/app`;
+    const subscribeUrl = `${location.origin}${prefix}mitteris-pro/assinar`;
+
+    const form = document.getElementById('auth-form');
+    const statusEl = document.getElementById('status');
+    const passwordInput = document.getElementById('password');
+    const togglePasswordBtn = document.getElementById('toggle-password');
+    const togglePasswordIcon = document.getElementById('toggle-password-icon');
+    const subscribeLink = document.getElementById('subscribe-link');
+    subscribeLink.href = subscribeUrl;
+    const openEyeIcon = 'https://ofdhnzvghknzmepbbotv.supabase.co/storage/v1/object/public/audio/olho-aberto-icone.svg';
+    const closedEyeIcon = 'https://ofdhnzvghknzmepbbotv.supabase.co/storage/v1/object/public/audio/olho%20fechado%20-%20icone.svg';
+
+    function syncPasswordToggle() {
+      const isHidden = passwordInput.type === 'password';
+      togglePasswordIcon.src = isHidden ? openEyeIcon : closedEyeIcon;
+      togglePasswordBtn.setAttribute('aria-label', isHidden ? 'Mostrar senha' : 'Ocultar senha');
+      togglePasswordBtn.setAttribute('aria-pressed', String(!isHidden));
+    }
+
+    togglePasswordBtn.addEventListener('click', () => {
+      passwordInput.type = passwordInput.type === 'password' ? 'text' : 'password';
+      syncPasswordToggle();
+    });
+
+    syncPasswordToggle();
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      const email = document.getElementById('email').value.trim().toLowerCase();
+      const password = passwordInput.value;
+
+      statusEl.textContent = 'Entrando...';
+      statusEl.className = 'status good';
+
+      try {
+        const response = await fetch(loginUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+
+        const raw = await response.text();
+        let data = {};
+
+        try {
+          data = raw ? JSON.parse(raw) : {};
+        } catch {
+          data = {};
+        }
+
+        if (!response.ok || !data.ok) {
+          throw new Error(data.error || raw || 'Falha no login.');
+        }
+
+        localStorage.setItem('mitteris_session_token', data.session_token);
+        localStorage.setItem('mitteris_session_email', data.email);
+
+        statusEl.textContent = 'Login realizado com sucesso.';
+        statusEl.className = 'status good';
+
+        setTimeout(() => {
+          window.location.href = appUrl;
+        }, 500);
+      } catch (error) {
+        statusEl.textContent = error.message || 'Falha no login.';
+        statusEl.className = 'status error';
+      }
+    });
+  </script>
+</body>
+</html>
