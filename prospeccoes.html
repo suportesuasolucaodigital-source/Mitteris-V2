@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prospecções | Mitteris Pro</title>
+  <style>
+    @import url('https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,800,900&display=swap');
+
+    :root {
+      --bg: #040705;
+      --panel: rgba(10, 16, 12, 0.82);
+      --panel-strong: rgba(12, 20, 15, 0.92);
+      --line: rgba(255, 255, 255, 0.08);
+      --text: #eef8f2;
+      --muted: #90a69d;
+      --green: #39ff14;
+      --green-dark: #0d7f2b;
+      --green-soft: rgba(57, 255, 20, 0.12);
+      --yellow-soft: rgba(255, 214, 10, 0.16);
+      --red-soft: rgba(255, 111, 111, 0.16);
+      --shadow: 0 28px 80px rgba(0, 0, 0, 0.44);
+      --radius-xl: 34px;
+      --radius-lg: 26px;
+      --radius-md: 18px;
+      --font: 'Satoshi', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font);
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 18%, rgba(57, 255, 20, 0.16), transparent 18%),
+        radial-gradient(circle at 82% 10%, rgba(57, 255, 20, 0.09), transparent 16%),
+        radial-gradient(circle at 72% 68%, rgba(57, 255, 20, 0.08), transparent 20%),
+        linear-gradient(180deg, #020403 0%, #07100b 100%);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 36px 36px;
+      opacity: 0.12;
+      pointer-events: none;
+    }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      width: min(1440px, calc(100% - 28px));
+      margin: 0 auto;
+      padding: 24px 0 48px;
+    }
+
+    .topbar,
+    .panel,
+    .metric {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+    }
+
+    .topbar {
+      border-radius: 999px;
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand img {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 18px rgba(57, 255, 20, 0.12));
+    }
+
+    .brand-copy strong {
+      display: block;
+      letter-spacing: 0.28em;
+      font-size: 15px;
+      font-weight: 900;
+    }
+
+    .brand-copy span {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      color: #051005;
+      background: linear-gradient(135deg, #d9ffe7 0%, #b7ffd0 65%, #39ff14 100%);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      box-shadow: 0 12px 20px rgba(57, 255, 20, 0.2);
+    }
+
+    .session {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 13px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .ghost {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+      color: white;
+      border-radius: 999px;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: background 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .ghost:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.14);
+      transform: translateY(-1px);
+    }
+
+    .panel {
+      border-radius: var(--radius-xl);
+      margin-top: 24px;
+      overflow: hidden;
+    }
+
+    .hero {
+      padding: 32px;
+      position: relative;
+      background:
+        radial-gradient(circle at top right, rgba(57, 255, 20, 0.12), transparent 24%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01)),
+        var(--panel-strong);
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(38px, 5vw, 72px);
+      line-height: 0.94;
+      letter-spacing: -0.06em;
+      font-weight: 900;
+      max-width: 860px;
+    }
+
+    .hero h1 span {
+      color: var(--green);
+      text-shadow: 0 0 30px rgba(57, 255, 20, 0.18);
+    }
+
+    .hero p {
+      margin: 18px 0 0;
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    .hero-actions {
+      margin-top: 24px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 15px 20px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0a5c21 0%, #118636 42%, #39ff14 100%);
+      color: white;
+      box-shadow: 0 16px 34px rgba(32, 176, 72, 0.28);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 40px rgba(57, 255, 20, 0.28);
+    }
+
+    .btn-stop {
+      background: linear-gradient(135deg, #5a1620 0%, #7c2430 45%, #b94c5c 100%);
+      color: white;
+      box-shadow:
+        0 14px 30px rgba(92, 28, 39, 0.26),
+        0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease, opacity 0.18s ease;
+    }
+
+    .btn-stop:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.03);
+      box-shadow:
+        0 18px 36px rgba(92, 28, 39, 0.32),
+        0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+    }
+
+    .btn-stop:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+      filter: grayscale(0.1) saturate(0.78);
+      box-shadow:
+        0 10px 22px rgba(34, 14, 18, 0.24),
+        0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+    }
+
+    .btn-stop.is-empty {
+      opacity: 0.55;
+      filter: grayscale(0.1) saturate(0.78);
+    }
+
+    .btn-abort-lead {
+      min-height: 38px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 111, 111, 0.12);
+      color: #ffd4d4;
+      border: 1px solid rgba(255, 111, 111, 0.2);
+      box-shadow: none;
+      font-size: 12px;
+      line-height: 1.1;
+      white-space: normal;
+    }
+
+    .btn-abort-lead:hover:not(:disabled) {
+      transform: translateY(-1px);
+      background: rgba(255, 111, 111, 0.18);
+      border-color: rgba(255, 111, 111, 0.3);
+    }
+
+    .btn-abort-lead:disabled {
+      cursor: not-allowed;
+      opacity: 0.54;
+    }
+
+    .btn-icon {
+      width: 16px;
+      height: 16px;
+      object-fit: contain;
+      filter: brightness(0) invert(1);
+      flex: none;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.04);
+      color: white;
+      border: 1px solid var(--line);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.14);
+      transform: translateY(-1px);
+    }
+
+    .scroll-top-btn {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      width: 26px;
+      height: 26px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(57, 255, 20, 0.18);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02)),
+        rgba(8, 14, 10, 0.92);
+      box-shadow:
+        0 18px 38px rgba(0, 0, 0, 0.34),
+        0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transform: translate(-50%, 10px);
+      transition: opacity 0.18s ease, transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+      z-index: 12;
+    }
+
+    .scroll-top-btn.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, 0);
+      animation: scroll-top-pulse 1.8s ease-in-out infinite;
+    }
+
+    .scroll-top-btn:hover {
+      border-color: rgba(57, 255, 20, 0.3);
+      background:
+        linear-gradient(180deg, rgba(57, 255, 20, 0.12), rgba(255, 255, 255, 0.02)),
+        rgba(8, 14, 10, 0.96);
+      transform: translate(-50%, -1px);
+    }
+
+    .scroll-top-btn img {
+      width: 12px;
+      height: 12px;
+      object-fit: contain;
+      filter: brightness(0) saturate(100%) invert(77%) sepia(91%) saturate(3415%) hue-rotate(54deg) brightness(116%) contrast(113%) drop-shadow(0 0 5px rgba(57, 255, 20, 0.52));
+    }
+
+    @keyframes scroll-top-pulse {
+      0% {
+        box-shadow:
+          0 18px 38px rgba(0, 0, 0, 0.34),
+          0 0 0 0 rgba(57, 255, 20, 0.28),
+          0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+      }
+      70% {
+        box-shadow:
+          0 18px 38px rgba(0, 0, 0, 0.34),
+          0 0 0 8px rgba(57, 255, 20, 0),
+          0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+      }
+      100% {
+        box-shadow:
+          0 18px 38px rgba(0, 0, 0, 0.34),
+          0 0 0 0 rgba(57, 255, 20, 0),
+          0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+      }
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      padding: 24px 24px 0;
+    }
+
+    .metric {
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01)),
+        rgba(12, 19, 15, 0.85);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .metric-button {
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      color: inherit;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .metric-button:hover {
+      transform: translateY(-1px);
+      border-color: rgba(57, 255, 20, 0.2);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02)),
+        rgba(12, 19, 15, 0.9);
+    }
+
+    .metric-button.active {
+      border-color: rgba(57, 255, 20, 0.28);
+      background:
+        linear-gradient(180deg, rgba(57, 255, 20, 0.08), rgba(255, 255, 255, 0.02)),
+        rgba(12, 19, 15, 0.94);
+      box-shadow: 0 18px 40px rgba(25, 64, 31, 0.24);
+    }
+
+    .metric::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 3px;
+      background: linear-gradient(180deg, var(--green), transparent);
+      opacity: 0.9;
+    }
+
+    .metric span {
+      display: block;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 11px;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: clamp(24px, 2vw, 34px);
+      line-height: 1.1;
+    }
+
+    .status-bar {
+      padding: 18px 24px 24px;
+      color: var(--muted);
+      font-size: 14px;
+      min-height: 24px;
+    }
+
+    .table-head {
+      padding: 24px 26px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .table-head h2 {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+    }
+
+    .table-head p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .table-wrap {
+      overflow: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1200px;
+    }
+
+    thead th {
+      background: rgba(255, 255, 255, 0.02);
+      text-align: left;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #a8b8ae;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    tbody td {
+      padding: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      vertical-align: top;
+    }
+
+    .lead-main strong {
+      display: block;
+      font-size: 15px;
+      color: white;
+    }
+
+    .lead-main .meta {
+      margin-top: 8px;
+      display: grid;
+      gap: 5px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 92px;
+      padding: 9px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .tag.success {
+      background: var(--green-soft);
+      color: #c7ffbd;
+      border-color: rgba(57, 255, 20, 0.16);
+    }
+
+    .tag.warning {
+      background: var(--yellow-soft);
+      color: #ffe79f;
+      border-color: rgba(255, 214, 10, 0.18);
+    }
+
+    .tag.danger {
+      background: var(--red-soft);
+      color: #ffb8b8;
+      border-color: rgba(255, 111, 111, 0.18);
+    }
+
+    .tag.neutral {
+      background: rgba(255, 255, 255, 0.05);
+      color: #d9e6df;
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .conversation-list {
+      display: grid;
+      gap: 10px;
+      max-width: 520px;
+    }
+
+    .lead-actions {
+      display: grid;
+      gap: 10px;
+      min-width: 138px;
+    }
+
+    .lead-actions-note {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .bubble {
+      padding: 12px 14px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .bubble.assistant {
+      background: rgba(57, 255, 20, 0.08);
+      border-color: rgba(57, 255, 20, 0.14);
+    }
+
+    .bubble-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 6px;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .bubble-message {
+      font-size: 14px;
+      line-height: 1.6;
+      color: white;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 32px;
+    }
+
+    @media (max-width: 1080px) {
+      .metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .shell {
+        width: min(100%, calc(100% - 18px));
+        padding-top: 18px;
+      }
+
+      .topbar {
+        border-radius: 26px;
+      }
+
+      .hero {
+        padding: 24px;
+      }
+
+      .metrics {
+        grid-template-columns: 1fr;
+      }
+
+      .table-head {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="https://ofdhnzvghknzmepbbotv.supabase.co/storage/v1/object/public/audio/COELHO%20ICONE%20-%20DASHBOARD.png" alt="Mitteris Pro">
+        <div class="brand-copy">
+          <strong>MITTERIS</strong>
+          <span>PRO</span>
+        </div>
+      </div>
+      <div class="session">
+        <span id="session-email">Sessão inativa</span>
+        <button class="ghost" id="back-btn" type="button">Voltar ao painel</button>
+        <button class="ghost" id="groups-btn" type="button">Grupo WhatsApp</button>
+        <button class="ghost" id="profile-btn" type="button">Perfil</button>
+        <button class="ghost" id="logout-btn" type="button">Sair</button>
+      </div>
+    </header>
+
+    <section class="panel hero">
+      <h1>Acompanhe suas <span>Prospecções</span></h1>
+      <p>Veja quem já recebeu abordagem, identifique contatos com sinais de interesse, monitore suspeitas e revise as últimas mensagens de cada conversa em um só lugar.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="refresh-btn" type="button"><img class="btn-icon" src="https://ofdhnzvghknzmepbbotv.supabase.co/storage/v1/object/public/audio/update-business-user-svgrepo-com.svg" alt="">Atualizar painel</button>
+        <button class="btn btn-stop is-empty" id="stop-prospections-btn" type="button" disabled><img class="btn-icon" src="https://ofdhnzvghknzmepbbotv.supabase.co/storage/v1/object/public/audio/Icons/clean-svgrepo-com.svg" alt="">Parar Prospecção</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="metrics">
+        <div class="metric">
+          <span>Abordados</span>
+          <strong id="metric-abordados">0</strong>
+        </div>
+        <button class="metric metric-button" id="interested-filter-btn" type="button" aria-pressed="false">
+          <span>Interessados</span>
+          <strong id="metric-interessados">0</strong>
+        </button>
+        <button class="metric metric-button" id="suspected-filter-btn" type="button" aria-pressed="false">
+          <span>Suspeita Bot</span>
+          <strong id="metric-suspeita">0</strong>
+        </button>
+        <div class="metric">
+          <span>Conversas</span>
+          <strong id="metric-conversas">0</strong>
+        </div>
+      </div>
+      <div class="status-bar" id="status">Carregando dados das prospecções...</div>
+    </section>
+
+    <section class="panel">
+      <div class="table-head">
+        <div>
+          <h2>Painel de Prospecções</h2>
+          <p>Últimas interações por contato, com até 9 mensagens por conversa.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Lead</th>
+              <th>Abordados</th>
+              <th>Interessados</th>
+              <th>Suspeita Bot</th>
+              <th>Conversas</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="rows">
+            <tr><td colspan="6" class="empty">Nenhuma prospecção carregada ainda.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <button id="top-btn" class="scroll-top-btn" type="button" aria-label="Voltar ao topo">
+    <img src="https://ofdhnzvghknzmepbbotv.supabase.co/storage/v1/object/public/audio/top-arrow-svgrepo-com.svg" alt="">
+  </button>
+
+  <script>
+    const sessionToken = localStorage.getItem('mitteris_session_token');
+    const sessionEmail = localStorage.getItem('mitteris_session_email');
+    const prefix = location.pathname.includes('/webhook-test/') ? '/webhook-test/' : '/webhook/';
+    const appUrl = `${location.origin}${prefix}mitteris-pro/app`;
+    const loginUrl = `${location.origin}${prefix}mitteris-pro/login`;
+    const dataUrl = `${location.origin}${prefix}mitteris-pro/prospeccoes/data`;
+    const stopWhatsAppUrl = `${location.origin}${prefix}mitteris-pro/stop-prospection`;
+    const abortLeadUrl = `${location.origin}${prefix}mitteris-pro/abort-lead-prospection`;
+    const groupsUrl = `${location.origin}${prefix}mitteris-pro/grupos-whatsapp`;
+    const profileUrl = `${location.origin}${prefix}mitteris-pro/perfil`;
+
+    if (!sessionToken) {
+      window.location.href = loginUrl;
+    }
+
+    document.getElementById('session-email').textContent = sessionEmail || 'Sessão ativa';
+
+    const esc = (value) => String(value ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+
+    const state = {
+      allRows: [],
+      filter: 'all',
+      activeBatchId: sessionStorage.getItem('mitteris_active_batch_id') || ''
+    };
+
+    const formatDate = (value) => {
+      const date = new Date(value || '');
+      return Number.isNaN(date.getTime()) ? '-' : date.toLocaleString('pt-BR');
+    };
+
+    function statusTag(type, label) {
+      return `<span class="tag ${type}">${esc(label)}</span>`;
+    }
+
+    function renderMetrics(summary) {
+      document.getElementById('metric-abordados').textContent = String(summary.abordados || 0);
+      document.getElementById('metric-interessados').textContent = String(summary.interessados || 0);
+      document.getElementById('metric-suspeita').textContent = String(summary.suspeita_bot || 0);
+      document.getElementById('metric-conversas').textContent = String(summary.conversas || 0);
+    }
+
+    function syncStopButton() {
+      const button = document.getElementById('stop-prospections-btn');
+      const hasActiveBatch = Boolean(state.activeBatchId);
+      button.disabled = !hasActiveBatch;
+      button.classList.toggle('is-empty', !hasActiveBatch);
+    }
+
+    function renderConversations(messages) {
+      if (!Array.isArray(messages) || !messages.length) {
+        return '<div class="empty" style="padding: 18px 0;">Sem mensagens recentes.</div>';
+      }
+
+      return `<div class="conversation-list">${messages.map((item) => {
+        const role = item.role === 'assistant' ? 'assistant' : 'user';
+        const roleLabel = role === 'assistant' ? 'Agente' : 'Lead';
+        return `<div class="bubble ${role}"><div class="bubble-head"><span>${esc(roleLabel)}</span><span>${esc(formatDate(item.data))}</span></div><div class="bubble-message">${esc(item.message || '')}</div></div>`;
+      }).join('')}</div>`;
+    }
+
+    function renderRows(rows) {
+      const tbody = document.getElementById('rows');
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="empty">Nenhuma prospecção encontrada.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = rows.map((row) => {
+        const abordado = row.abordado
+          ? statusTag('success', 'Abordado')
+          : statusTag('neutral', 'Não');
+        const interessado = row.interessado
+          ? statusTag('success', 'Interessado')
+          : statusTag('neutral', 'Sem sinal');
+        const suspeita = row.suspeita_bot
+          ? statusTag('danger', 'Suspeito')
+          : statusTag('warning', 'Sem alerta');
+        const aborted = row.replies_blocked || row.prospection_active === false;
+        const action = aborted
+          ? `<div class="lead-actions"><span class="tag danger">Abortado</span><span class="lead-actions-note">Este lead não receberá continuação automática.</span></div>`
+          : `<div class="lead-actions"><button class="btn btn-abort-lead" type="button" data-abort-lead="${esc(row.lead_remote_jid || row.normalized_phone || '')}" data-phone="${esc(row.normalized_phone || '')}">Abortar Prospecção</button><span class="lead-actions-note">Interrompe apenas este lead.</span></div>`;
+
+        return `<tr>
+          <td>
+            <div class="lead-main">
+              <strong>${esc(row.company_name || 'Lead sem nome')}</strong>
+              <div class="meta">
+                <span>${esc(row.normalized_phone || '-')}</span>
+                <span>Última atualização: ${esc(formatDate(row.last_activity))}</span>
+              </div>
+            </div>
+          </td>
+          <td>${abordado}</td>
+          <td>${interessado}</td>
+          <td>${suspeita}</td>
+          <td>${renderConversations(row.messages || [])}</td>
+          <td>${action}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    function getVisibleRows() {
+      if (state.filter === 'interessados') {
+        return state.allRows.filter((row) => row.interessado);
+      }
+      if (state.filter === 'suspeita_bot') {
+        return state.allRows.filter((row) => row.suspeita_bot);
+      }
+      return state.allRows;
+    }
+
+    function syncFilterUi() {
+      const interestedButton = document.getElementById('interested-filter-btn');
+      const suspectedButton = document.getElementById('suspected-filter-btn');
+      const interestedActive = state.filter === 'interessados';
+      const suspectedActive = state.filter === 'suspeita_bot';
+      interestedButton.classList.toggle('active', interestedActive);
+      interestedButton.setAttribute('aria-pressed', interestedActive ? 'true' : 'false');
+      suspectedButton.classList.toggle('active', suspectedActive);
+      suspectedButton.setAttribute('aria-pressed', suspectedActive ? 'true' : 'false');
+    }
+
+    function updateStatusMessage(baseMessage) {
+      const status = document.getElementById('status');
+      if (state.filter === 'interessados') {
+        const total = getVisibleRows().length;
+        status.textContent = `${baseMessage} Filtro ativo: exibindo apenas leads interessados (${total}).`;
+        return;
+      }
+      if (state.filter === 'suspeita_bot') {
+        const total = getVisibleRows().length;
+        status.textContent = `${baseMessage} Filtro ativo: exibindo apenas leads com suspeita bot (${total}).`;
+        return;
+      }
+      status.textContent = baseMessage;
+    }
+
+    function applyCurrentFilter(baseMessage) {
+      syncFilterUi();
+      renderRows(getVisibleRows());
+      syncStopButton();
+      updateStatusMessage(baseMessage);
+    }
+
+    function syncScrollTopButton() {
+      const button = document.getElementById('top-btn');
+      const visible = window.scrollY > 220;
+      button.classList.toggle('visible', visible);
+    }
+
+    async function loadDashboard() {
+      document.getElementById('status').textContent = 'Atualizando painel...';
+
+      try {
+        const response = await fetch(dataUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ session_token: sessionToken })
+        });
+        const raw = await response.text();
+        const data = raw ? JSON.parse(raw) : {};
+
+        if (!response.ok || !data.ok) {
+          throw new Error(data.error || 'Falha ao carregar o painel.');
+        }
+
+        renderMetrics(data.summary || {});
+        state.allRows = Array.isArray(data.rows) ? data.rows : [];
+        syncStopButton();
+        applyCurrentFilter(data.message || 'Painel atualizado.');
+      } catch (error) {
+        state.allRows = [];
+        renderMetrics({ abordados: 0, interessados: 0, suspeita_bot: 0, conversas: 0 });
+        renderRows([]);
+        syncFilterUi();
+        syncStopButton();
+        document.getElementById('status').textContent = error.message || 'Falha ao carregar o painel.';
+      }
+    }
+
+    async function abortLeadProspection(button) {
+      const status = document.getElementById('status');
+      const leadRemoteJid = button.getAttribute('data-abort-lead') || '';
+      const normalizedPhone = button.getAttribute('data-phone') || '';
+
+      if (!leadRemoteJid && !normalizedPhone) {
+        status.textContent = 'Não encontrei o número deste lead para abortar.';
+        return;
+      }
+
+      button.disabled = true;
+      status.textContent = 'Abortando prospecção deste lead...';
+
+      try {
+        const response = await fetch(abortLeadUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            session_token: sessionToken,
+            lead_remote_jid: leadRemoteJid,
+            normalized_phone: normalizedPhone
+          })
+        });
+        const raw = await response.text();
+        let data = {};
+        try { data = raw ? JSON.parse(raw) : {}; } catch {}
+
+        if (!response.ok || !data.ok) {
+          throw new Error(data.error || raw || 'Falha ao abortar este lead.');
+        }
+
+        await loadDashboard();
+        status.textContent = data.message || 'Prospecção abortada apenas para este lead.';
+      } catch (error) {
+        button.disabled = false;
+        status.textContent = error.message || 'Falha ao abortar este lead.';
+      }
+    }
+
+    document.getElementById('refresh-btn').addEventListener('click', loadDashboard);
+    document.getElementById('rows').addEventListener('click', (event) => {
+      const button = event.target.closest('[data-abort-lead]');
+      if (!button) return;
+      abortLeadProspection(button);
+    });
+    document.getElementById('stop-prospections-btn').addEventListener('click', async () => {
+      const status = document.getElementById('status');
+      const button = document.getElementById('stop-prospections-btn');
+
+      if (!state.activeBatchId) {
+        status.textContent = 'Nenhuma prospecção ativa para parar.';
+        syncStopButton();
+        return;
+      }
+
+      button.disabled = true;
+      button.classList.add('loading');
+      status.textContent = 'Parando prospecção...';
+
+      try {
+        const response = await fetch(stopWhatsAppUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ session_token: sessionToken, batch_id: state.activeBatchId })
+        });
+        const raw = await response.text();
+        let data = {};
+        try { data = raw ? JSON.parse(raw) : {}; } catch {}
+
+        if (!response.ok || !data.ok) {
+          throw new Error(data.error || raw || 'Falha ao parar a prospecção.');
+        }
+
+        state.activeBatchId = '';
+        sessionStorage.removeItem('mitteris_active_batch_id');
+        syncStopButton();
+        await loadDashboard();
+        status.textContent = data.message || 'Prospecção parada com sucesso.';
+      } catch (error) {
+        syncStopButton();
+        status.textContent = error.message || 'Falha ao parar a prospecção.';
+      } finally {
+        button.classList.remove('loading');
+        button.disabled = !state.activeBatchId;
+      }
+    });
+    document.getElementById('interested-filter-btn').addEventListener('click', () => {
+      state.filter = state.filter === 'interessados' ? 'all' : 'interessados';
+      applyCurrentFilter('Painel atualizado.');
+    });
+    document.getElementById('suspected-filter-btn').addEventListener('click', () => {
+      state.filter = state.filter === 'suspeita_bot' ? 'all' : 'suspeita_bot';
+      applyCurrentFilter('Painel atualizado.');
+    });
+    document.getElementById('top-btn').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    document.getElementById('back-btn').addEventListener('click', () => { window.location.href = appUrl; });
+    document.getElementById('groups-btn').addEventListener('click', () => { window.location.href = groupsUrl; });
+    document.getElementById('profile-btn').addEventListener('click', () => { window.location.href = profileUrl; });
+    document.getElementById('logout-btn').addEventListener('click', () => {
+      localStorage.removeItem('mitteris_session_token');
+      localStorage.removeItem('mitteris_session_email');
+      sessionStorage.removeItem('mitteris_active_batch_id');
+      sessionStorage.removeItem('mitteris_group_contacts_payload');
+      window.location.href = loginUrl;
+    });
+
+    window.addEventListener('scroll', syncScrollTopButton, { passive: true });
+    syncScrollTopButton();
+    loadDashboard();
+  </script>
+</body>
+</html>
